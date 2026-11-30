@@ -1,11 +1,11 @@
 <h1 align="center">JD CONTROL</h1>
 
 <p align="center">
-  <a href="https://github.com/nxx-sudo/JD-Control/releases"><img alt="version" src="https://img.shields.io/badge/version-0.2%20BETA-blue"></a>
+  <a href="https://github.com/nxx-sudo/JD-Control/releases"><img alt="version" src="https://img.shields.io/badge/version-0.4%20BETA-blue"></a>
   <a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-GPL--3.0-blue"></a>
   <a href="https://github.com/nxx-sudo/JD-Control/releases"><img alt="downloads" src="https://img.shields.io/github/downloads/nxx-sudo/JD-Control/total"></a>
   <a href="https://discord.gg/Bd2JGhfmFJ"><img alt="discord" src="https://img.shields.io/badge/discord-join-5865F2"></a>
-  <a href="https://discord.gg/hzRjsYK9T"><img alt="discord Legacy" src="https://img.shields.io/badge/discord-join-5865F2"></a>
+  <a href="https://discord.gg/hzRjsYK9T"><img alt="discord" src="https://img.shields.io/badge/discord-legacy-join-5865F2"></a>
 </p>
 
 <p align="center">
