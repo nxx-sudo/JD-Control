@@ -1,10 +1,11 @@
 'use strict';
 
-const VERSION = 'jd-control-pwa-v2';
+const VERSION = 'jd-control-pwa-v3';
 const SHELL = [
   './',
   './index.html',
   './mobile.js',
+  './device.js',
   './manifest.webmanifest',
   './fonts/RBNo2.1-Black.otf',
   './fonts/LICENSE-RBNo2.1.txt',
@@ -39,6 +40,9 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (req.mode === 'navigate') {
+    const scope = new URL(self.registration.scope);
+    const controller = url.pathname === scope.pathname || url.pathname === scope.pathname + 'index.html';
+    if (!controller) return;
     event.respondWith(
       fetch(req)
         .then((res) => {

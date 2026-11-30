@@ -67,6 +67,9 @@ the room.
 | `?code=12345` | Pre-fills the code |
 | `?backend=https://...` | Uses another matchmaking backend (saved for next time) |
 | `?host=https://something.trycloudflare.com` | Skips the backend and uses that tunnel directly (advanced/testing) |
+| `?app` | Opens the controller on a PC, laptop or tablet, which otherwise get the download page at `home/` |
+
+Phones always get the controller. Other devices are sent to the download page (`home/`, built from `web/`); an installed app and any address with `?code=` stay on the controller. The decision lives in `device.js`.
 
 The default backend is `https://jd-remote.onrender.com`.
 
@@ -96,4 +99,5 @@ The default backend is `https://jd-remote.onrender.com`.
 
 - Typeface RBNo2.1 Black (DEMO), see `fonts/LICENSE-RBNo2.1.txt`.
 - Icons are based on the JD CONTROL icon.
+- The download page is based on leoMirandaa/shadcn-landing-page (MIT), see `web/LICENSE`.
 - GNU GPL v3, same as the rest of JD CONTROL.

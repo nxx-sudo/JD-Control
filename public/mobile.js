@@ -53,6 +53,11 @@ if (!devId) {
 }
 
 const remoteMode = document.documentElement.dataset.remote === '1';
+const viaTunnel = /\.trycloudflare\.com$/i.test(location.hostname);
+const SEND_BACKLOG_BYTES = 4096;
+let lastRtt = null;
+const resultsList = $('roomResults');
+const resultsNote = $('roomResultsNote');
 
 const params = new URLSearchParams(location.search);
 if (params.get('code')) codeInput.value = params.get('code');
@@ -102,6 +107,9 @@ const I18N = {
     sensorAskFail: 'Could not ask for sensor permission.',
     ariaUp: 'Up', ariaLeft: 'Left', ariaRight: 'Right', ariaDown: 'Down',
     ariaBack: 'Back', ariaPause: 'Pause', ariaSwitchRoom: 'Switch room',
+    resultsTitle: 'Room results',
+    resultsPlayer: 'Player',
+    resultsEstimate: '≈ estimated by another PC',
   },
   es: {
     codeNote: 'Pide el código de 5 dígitos que aparece en el PC.',
@@ -147,6 +155,9 @@ const I18N = {
     sensorAskFail: 'No se pudo pedir permiso de sensores.',
     ariaUp: 'Arriba', ariaLeft: 'Izquierda', ariaRight: 'Derecha', ariaDown: 'Abajo',
     ariaBack: 'Atrás', ariaPause: 'Pausa', ariaSwitchRoom: 'Cambiar de sala',
+    resultsTitle: 'Resultados de la sala',
+    resultsPlayer: 'Jugador',
+    resultsEstimate: '≈ calculado por otro PC',
   },
   pt: {
     codeNote: 'Digite o código de 5 dígitos que aparece no PC.',
@@ -192,6 +203,9 @@ const I18N = {
     sensorAskFail: 'Não foi possível pedir permissão dos sensores.',
     ariaUp: 'Cima', ariaLeft: 'Esquerda', ariaRight: 'Direita', ariaDown: 'Baixo',
     ariaBack: 'Voltar', ariaPause: 'Pausa', ariaSwitchRoom: 'Trocar de sala',
+    resultsTitle: 'Resultados da sala',
+    resultsPlayer: 'Jogador',
+    resultsEstimate: '≈ calculado por outro PC',
   },
 };
 
@@ -393,7 +407,7 @@ async function connect() {
   roomCode = code;
 
   let socket = null;
-  if (remoteMode) {
+  if (remoteMode || viaTunnel) {
     codeErr.textContent = t('errSearching');
     const hit = await probeDirect();
 
@@ -434,14 +448,16 @@ function attachSocket(socket, attempt) {
     });
   }
 
-  const pingTimer = setInterval(() => {
+  const ping = () => {
     if (socket.readyState !== 1) return;
     if (Date.now() - lastSeen > 40000) {
       try { socket.close(); } catch {}
       return;
     }
-    try { socket.send(JSON.stringify({ type: 'ping' })); } catch {}
-  }, 12000);
+    try { socket.send(JSON.stringify({ type: 'ping', t: performance.now(), rtt: lastRtt })); } catch {}
+  };
+  const pingTimer = setInterval(ping, 12000);
+  setTimeout(ping, 1500);
 
   socket.addEventListener('close', () => {
     clearInterval(pingTimer);
@@ -491,7 +507,14 @@ function attachSocket(socket, attempt) {
     let msg;
     try { msg = JSON.parse(ev.data); } catch { return; }
 
-    if (msg.type === 'pong') return;
+    if (msg.type === 'pong') {
+      if (Number.isFinite(msg.t)) lastRtt = Math.round(performance.now() - msg.t);
+      return;
+    }
+    if (msg.type === 'results') {
+      renderResults(msg.rows);
+      return;
+    }
     if (msg.type === 'error') {
       socket.jdNoRetry = true;
       codeErr.textContent = msg.error === 'no-room' ? t('errNoRoom') : t('errRemote');
@@ -670,7 +693,32 @@ function setDancing(on) {
   dancing = on;
   document.body.classList.toggle('dancing', on);
   stateBig.classList.toggle('on', on);
-  if (on) stateBig.textContent = t('danceDo');
+  if (on) {
+    stateBig.textContent = t('danceDo');
+    renderResults([]);
+  }
+}
+
+function renderResults(rows) {
+  const list = Array.isArray(rows) ? rows : [];
+  resultsList.replaceChildren(...list.map((r, i) => {
+    const li = document.createElement('li');
+    li.className = 'res-row' + (r.self ? ' self' : '') + (r.official ? '' : ' estimate');
+    li.style.setProperty('--i', i);
+    const rank = document.createElement('span');
+    rank.className = 'res-rank';
+    rank.textContent = i + 1;
+    const name = document.createElement('span');
+    name.className = 'res-name';
+    name.textContent = r.name || t('resultsPlayer');
+    const score = document.createElement('span');
+    score.className = 'res-score';
+    score.textContent = (r.official ? '' : '≈ ') + Number(r.score || 0);
+    li.append(rank, name, score);
+    return li;
+  }));
+  $('roomResultsBox').hidden = !list.length;
+  resultsNote.hidden = !list.some((r) => !r.official);
 }
 
 function setLobbyProfile(name, image) {
@@ -916,6 +964,7 @@ function onMotion(e) {
   }
 
   if (now - lastAccel < 8) return;
+  if (ws && ws.bufferedAmount > SEND_BACKLOG_BYTES) return;
   lastAccel = now;
   send({ type: 'accel', v: [a.x || 0, a.y || 0, a.z || 0] });
 }

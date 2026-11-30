@@ -125,6 +125,8 @@ The phone controller also ships as an installable web app:
 
 **https://nxx-sudo.github.io/JD-Control/**
 
+On a phone that address opens the controller. On a PC, laptop or tablet it opens the download page instead; add `?app` to the address to open the controller there anyway.
+
 Open it, type the 5-digit code and it pairs itself with the current tunnel: because that URL changes on every start, the app asks a small matchmaking backend for the address. Add it to the home screen to open it full screen. It works on Android and iOS; on iOS the motion permission is requested when you connect, and if you deny it the app still lets you enable the sensors by hand.
 
 If the app was closed, the screen turned off or the connection dropped, it retries on its own and keeps your player for 45 seconds before giving up. The panel removes the phone as soon as it disconnects, so the list always shows who is really there.

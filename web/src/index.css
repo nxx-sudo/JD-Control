@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "RBNo2.1";
+  src: url("./assets/fonts/RBNo2.1-Black.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --background: 240 9% 4%;
+    --foreground: 240 12% 94%;
+    --primary: 330 83% 48%;
+    --primary-hover: 330 80% 46%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 8% 9%;
+    --secondary-foreground: 240 12% 94%;
+    --muted-foreground: 240 6% 63%;
+    --border: 240 7% 17%;
+    --ring: 330 83% 48%;
+    --radius: 0.75rem;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    color-scheme: dark;
+  }
+
+  html {
+    background: hsl(var(--background));
+    scrollbar-color: hsl(var(--border)) hsl(var(--background));
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    min-height: 100svh;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.45);
+    color: hsl(var(--primary-foreground));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+}
+
+@layer components {
+  .rise {
+    animation: rise 560ms var(--ease-out) both;
+    animation-delay: calc(var(--step, 0) * 70ms + 60ms);
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+      filter: blur(4px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rise {
+      animation: none;
+    }
+  }
+}

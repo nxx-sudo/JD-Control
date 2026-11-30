@@ -261,6 +261,25 @@
   #scoreStars { font-size: 28px; letter-spacing: 4px; }
   #scoreRank { font-family: var(--jd-font); font-size: 20px; font-weight: 400; letter-spacing: 2px; }
 
+  .results { width: min(300px, 100%); margin-top: 16px; }
+  .res-title { margin: 0 0 8px; font-size: 12px; font-weight: 600; color: #8a8a96; text-align: left; }
+  .res-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .res-row {
+    display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center;
+    column-gap: 8px; height: 40px; padding: 0 12px; border-radius: 12px;
+    font-size: 14px; color: #c4c4cd; background: #111115;
+    animation: res-in 240ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation-delay: calc(var(--i, 0) * 40ms);
+  }
+  .res-row.self { color: #f4f4f7; background: #1b1b21; }
+  .res-rank { color: #5f5f6b; font-variant-numeric: tabular-nums; }
+  .res-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .res-score { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+  .res-row.estimate .res-score { color: #7c7c88; font-weight: 400; }
+  .res-note { margin: 8px 0 0; font-size: 12px; color: #6c6c78; text-align: left; }
+  @keyframes res-in { from { opacity: 0; transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) { .res-row { animation: none; } }
+
   body:not(.dancing) .dance-only { display: none !important; }
   body.dancing .dance-only { display: flex; }
   body.dancing .menu-only { display: none !important; }
@@ -366,6 +385,11 @@
       <div id="scoreRank">JUST DANCER</div>
       <div id="scoreStars">☆☆☆☆☆</div>
       <div id="scoreVal">0</div>
+      <section id="roomResultsBox" class="results" aria-labelledby="roomResultsTitle" hidden>
+        <h2 id="roomResultsTitle" class="res-title" data-t="resultsTitle">Room results</h2>
+        <ol id="roomResults" class="res-list"></ol>
+        <p id="roomResultsNote" class="res-note" data-t="resultsEstimate" hidden>≈ estimated by another PC</p>
+      </section>
     </div>
     <button id="btnContinue" class="btn-main" data-t="pcontinue">CONTINUE</button>
   </div>
