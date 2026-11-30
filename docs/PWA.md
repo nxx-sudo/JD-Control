@@ -97,7 +97,7 @@ The default backend is `https://jd-remote.onrender.com`.
 
 ## Credits
 
-- Typeface RBNo2.1 Black (DEMO), see `fonts/LICENSE-RBNo2.1.txt`.
+- Typeface Zalando Sans 1.7 (Bold and Light only, SIL Open Font License 1.1), see `fonts/LICENSE-ZalandoSans.txt`.
 - Icons are based on the JD CONTROL icon.
 - The download page is based on leoMirandaa/shadcn-landing-page (MIT), see `web/LICENSE`.
 - GNU GPL v3, same as the rest of JD CONTROL.

@@ -17,12 +17,20 @@
 <link rel="icon" href="./icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <style>
+  /* Zalando Sans 1.7: solo Bold (titulos) y Light (lo demas), sin italicas.
+     Un peso de 600 o mas cae en Bold; cualquier otro, en Light. */
   @font-face {
-    font-family: 'RBNo2.1';
-    src: url('./fonts/RBNo2.1-Black.otf') format('opentype');
-    font-weight: 400; font-style: normal; font-display: swap;
+    font-family: 'Zalando Sans';
+    src: url('./fonts/ZalandoSans-Light.ttf') format('truetype');
+    font-weight: 300; font-style: normal; font-display: swap;
   }
-  :root { --jd-font: 'RBNo2.1', 'Segoe UI', system-ui, sans-serif; }
+  @font-face {
+    font-family: 'Zalando Sans';
+    src: url('./fonts/ZalandoSans-Bold.ttf') format('truetype');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  :root { --jd-font: 'Zalando Sans', 'Segoe UI', system-ui, sans-serif; }
+  /* Zalando Sans solo trae alfabeto latino: el resto va en la fuente del sistema */
   .jd-fallback {
     font-family: 'Segoe UI', system-ui, sans-serif !important;
     font-weight: 700 !important; letter-spacing: .2px !important;
@@ -32,7 +40,7 @@
   html, body {
     height: 100%; margin: 0; overflow: hidden;
     background: #08080a;
-    color: #f0f0f4; font-family: 'Segoe UI', system-ui, sans-serif;
+    color: #f0f0f4; font-family: var(--jd-font); font-weight: 300;
     touch-action: none; user-select: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -48,7 +56,7 @@
 
   .brand {
     font-family: var(--jd-font);
-    font-size: 30px; font-weight: 400; letter-spacing: 1px;
+    font-size: 30px; font-weight: 700; letter-spacing: 1px;
   }
   .brand span { color: #f2f2f6; }
   .sub { margin-top: 6px; font-size: 11px; color: #6f6f7c; letter-spacing: 3px; text-transform: uppercase; }
@@ -91,7 +99,7 @@
   #connName {
     grid-column: 2; text-align: center;
     font-family: var(--jd-font);
-    font-size: 15px; font-weight: 400;
+    font-size: 15px; font-weight: 700;
     letter-spacing: .6px; color: #f0f0f4;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
@@ -121,7 +129,7 @@
 
   .state-big {
     font-family: var(--jd-font);
-    font-size: 18px; font-weight: 400; letter-spacing: 3px;
+    font-size: 18px; font-weight: 700; letter-spacing: 3px;
     color: #4c4c56; text-align: center;
   }
   .state-big.on { color: #ededf2; }
@@ -172,7 +180,7 @@
   }
   .game-title {
     margin: 0; font-family: var(--jd-font);
-    font-size: clamp(17px, 5.4vw, 22px); font-weight: 400;
+    font-size: clamp(17px, 5.4vw, 22px); font-weight: 700;
     letter-spacing: .8px; text-align: center; color: #eaeaef;
   }
 
@@ -249,7 +257,7 @@
   }
   #lobbyName {
     font-family: var(--jd-font);
-    font-size: 16px; font-weight: 400; letter-spacing: .7px;
+    font-size: 16px; font-weight: 700; letter-spacing: .7px;
     color: #f4f4f7; text-align: center;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
@@ -261,11 +269,11 @@
     background: transparent; color: #b6b6c0; font-size: 13px; letter-spacing: 1px;
   }
   #btnLobbyBack:active { color: #fff; }
-  #btnDance { flex: 1; padding: 16px; font-family: var(--jd-font); font-weight: 400; letter-spacing: 1.2px; }
+  #btnDance { flex: 1; padding: 16px; font-family: var(--jd-font); font-weight: 700; letter-spacing: 1.2px; }
 
   #scoreVal { font-size: 56px; font-weight: 900; font-variant-numeric: tabular-nums; }
   #scoreStars { font-size: 28px; letter-spacing: 4px; }
-  #scoreRank { font-family: var(--jd-font); font-size: 20px; font-weight: 400; letter-spacing: 2px; }
+  #scoreRank { font-family: var(--jd-font); font-size: 20px; font-weight: 700; letter-spacing: 2px; }
 
   .results { width: min(300px, 100%); margin-top: 16px; }
   .res-title { margin: 0 0 8px; font-size: 12px; font-weight: 600; color: #8a8a96; text-align: left; }

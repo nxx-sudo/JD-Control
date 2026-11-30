@@ -1,7 +1,15 @@
+/* Zalando Sans 1.7: solo Bold (titulos) y Light (lo demas), sin italicas */
 @font-face {
-    font-family: 'RBNo2.1';
-    src: url('/fonts/RBNo2.1-Black.otf') format('opentype');
-    font-weight: 400;
+    font-family: 'Zalando Sans';
+    src: url('/fonts/ZalandoSans-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Zalando Sans';
+    src: url('/fonts/ZalandoSans-Bold.ttf') format('truetype');
+    font-weight: 700;
     font-style: normal;
     font-display: swap;
 }
@@ -9,7 +17,8 @@
 * { box-sizing: border-box; }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Zalando Sans', 'Segoe UI', sans-serif;
+    font-weight: 300;
     background: #111;
     color: #e6e6e6;
     min-height: 100vh;
@@ -35,9 +44,9 @@ body {
 }
 
 .brand-title {
-    font-family: 'RBNo2.1', 'Segoe UI', sans-serif;
+    font-family: 'Zalando Sans', 'Segoe UI', sans-serif;
     font-size: 30px;
-    font-weight: 400;
+    font-weight: 700;
     letter-spacing: 1px;
     color: #f2f2f2;
 }
@@ -162,8 +171,8 @@ body {
 }
 
 .modal-content h3 {
-    font-family: 'RBNo2.1', 'Segoe UI', sans-serif;
-    font-weight: 400;
+    font-family: 'Zalando Sans', 'Segoe UI', sans-serif;
+    font-weight: 700;
     font-size: 22px;
     margin: 0 0 6px;
     color: #dfdfdf;
@@ -208,8 +217,8 @@ body {
 .btn-underline:hover { color: #afafaf; }
 
 .codigo-generado {
-    font-family: 'RBNo2.1', 'Segoe UI', sans-serif;
-    font-weight: 400;
+    font-family: 'Zalando Sans', 'Segoe UI', sans-serif;
+    font-weight: 700;
     font-size: 30px;
     letter-spacing: 8px;
     color: #d8d8d8;

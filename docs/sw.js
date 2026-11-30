@@ -1,14 +1,15 @@
 'use strict';
 
-const VERSION = 'jd-control-pwa-v3';
+const VERSION = 'jd-control-pwa-v4';
 const SHELL = [
   './',
   './index.html',
   './mobile.js',
   './device.js',
   './manifest.webmanifest',
-  './fonts/RBNo2.1-Black.otf',
-  './fonts/LICENSE-RBNo2.1.txt',
+  './fonts/ZalandoSans-Light.ttf',
+  './fonts/ZalandoSans-Bold.ttf',
+  './fonts/LICENSE-ZalandoSans.txt',
   './apple-touch-icon.png',
   './favicon-32.png',
   './icon-192.png',

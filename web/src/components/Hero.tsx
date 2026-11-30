@@ -3,19 +3,21 @@ import { GitHubLogoIcon } from "@radix-ui/react-icons";
 import { Download } from "lucide-react";
 import { buttonVariants } from "./ui/button";
 import { RELEASES_URL, REPO_URL } from "@/release";
+import heroImage from "@/assets/img/hero-dance.webp";
 
 type HeroText = {
   pitch: string;
   download: string;
   repository: string;
   versionLine: string;
+  heroAlt: string;
 };
 
 export const Hero = ({ text }: { text: HeroText }) => (
-  <main className="container grid min-h-[calc(100svh-4rem)] items-center gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+  <main className="container grid min-h-[calc(100svh-4rem)] items-center gap-12 py-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-10 lg:gap-16">
     <div className="max-w-[36rem]">
       <h1
-        className="rise font-jd font-normal text-[clamp(3.5rem,7.2vw,6rem)] leading-[0.92] tracking-[0.01em] text-foreground [text-wrap:balance]"
+        className="rise font-jd font-bold text-[clamp(3.5rem,7.2vw,6rem)] leading-[0.92] tracking-[0.01em] text-foreground [text-wrap:balance]"
         style={{ "--step": 0 } as CSSProperties}
       >
         JD CONTROL
@@ -40,7 +42,7 @@ export const Hero = ({ text }: { text: HeroText }) => (
             <Download className="h-5 w-5" strokeWidth={2.25} />
             {text.download}
           </a>
-          <p aria-live="polite" className="pl-1 text-[13px] tabular-nums text-muted-foreground">
+          <p aria-live="polite" className="pl-1 text-[13px] text-muted-foreground">
             {text.versionLine}
           </p>
         </div>
@@ -57,6 +59,14 @@ export const Hero = ({ text }: { text: HeroText }) => (
       </div>
     </div>
 
-    <div aria-hidden="true" className="hidden aspect-[4/3] w-full lg:block" data-slot="hero-media" />
+    <img
+      src={heroImage}
+      alt={text.heroAlt}
+      width={1024}
+      height={575}
+      {...({ fetchpriority: "high" } as Record<string, string>)}
+      className="h-auto w-full rounded-2xl border border-border/70"
+      data-slot="hero-media"
+    />
   </main>
 );

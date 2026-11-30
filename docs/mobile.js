@@ -309,7 +309,7 @@ const gameImg = (p) => {
 
 function jdName(el, text) {
   el.textContent = text;
-  el.classList.toggle('jd-fallback', /[^\x20-\x7E]/.test(text));
+  el.classList.toggle('jd-fallback', /[^\x20-\u024F]/.test(text));
 }
 
 function setName(n) {

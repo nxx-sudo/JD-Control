@@ -60,8 +60,8 @@ function App() {
 
   return (
     <>
-      <Navbar docs={t.docs} navLabel={t.navLabel} />
-      <Hero text={{ pitch: t.pitch, download: t.download, repository: t.repository, versionLine }} />
+      <Navbar text={t} />
+      <Hero text={{ pitch: t.pitch, download: t.download, repository: t.repository, versionLine, heroAlt: t.heroAlt }} />
       <Toaster
         theme="dark"
         position="bottom-right"

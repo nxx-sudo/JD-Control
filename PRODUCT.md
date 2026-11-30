@@ -40,7 +40,7 @@ It talks to the interface `Legacy.exe` already exposes, so the game is not modif
 ## Brand Commitments
 
 - Name: JD CONTROL.
-- Title font: RBNo2.1 Black (`docs/fonts/RBNo2.1-Black.otf`, demo version with ASCII glyphs only).
+- Font: Zalando Sans 1.7, Bold for titles and Light for everything else, no italics (`docs/fonts/ZalandoSans-*.ttf`, SIL OFL 1.1).
 
 ## Evidence on Hand
 

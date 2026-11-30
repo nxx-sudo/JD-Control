@@ -15,6 +15,10 @@ const en = {
   description:
     "Phone controller for Just Dance Legacy on PC. Several phones, several PCs and any network, without patching the game.",
   navLabel: "Links",
+  discordMenu: "Discord servers",
+  discordCurrent: "Current server",
+  discordLegacy: "Legacy server",
+  heroAlt: "Two players dancing in Just Dance, both scoring Perfect",
 };
 
 type Strings = typeof en;
@@ -34,6 +38,10 @@ const es: Strings = {
   description:
     "Control de móvil para Just Dance Legacy en PC. Varios móviles, varias PCs y cualquier red, sin parchear el juego.",
   navLabel: "Enlaces",
+  discordMenu: "Servidores de Discord",
+  discordCurrent: "Servidor actual",
+  discordLegacy: "Servidor de Legacy",
+  heroAlt: "Dos jugadores bailando en Just Dance, los dos con Perfect",
 };
 
 const pt: Strings = {
@@ -51,6 +59,10 @@ const pt: Strings = {
   description:
     "Controle de celular para Just Dance Legacy no PC. Vários celulares, vários PCs e qualquer rede, sem modificar o jogo.",
   navLabel: "Links",
+  discordMenu: "Servidores do Discord",
+  discordCurrent: "Servidor atual",
+  discordLegacy: "Servidor do Legacy",
+  heroAlt: "Dois jogadores dançando no Just Dance, os dois com Perfect",
 };
 
 const TABLE: Record<Lang, Strings> = { en, es, pt };

@@ -28,8 +28,8 @@ module.exports = {
         },
       },
       fontFamily: {
-        jd: ['"RBNo2.1"', '"Segoe UI"', "system-ui", "sans-serif"],
-        sans: ["Segoe UI Variable Text", "Segoe UI", "system-ui", "-apple-system", "Roboto", "sans-serif"],
+        jd: ['"Zalando Sans"', '"Segoe UI"', "system-ui", "sans-serif"],
+        sans: ['"Zalando Sans"', "Segoe UI Variable Text", "Segoe UI", "system-ui", "-apple-system", "Roboto", "sans-serif"],
       },
       borderRadius: {
         lg: "var(--radius)",

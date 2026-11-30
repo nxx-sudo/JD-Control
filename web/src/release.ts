@@ -2,6 +2,7 @@ export const REPO_URL = "https://github.com/nxx-sudo/JD-Control";
 export const RELEASES_URL = `${REPO_URL}/releases`;
 export const DOCS_URL = `${REPO_URL}#readme`;
 export const DISCORD_URL = "https://discord.gg/Bd2JGhfmFJ";
+export const LEGACY_DISCORD_URL = "https://discord.gg/hzRjsYK9T";
 
 const API_URL = "https://api.github.com/repos/nxx-sudo/JD-Control/releases/latest";
 const CACHE_KEY = "jdLandingRelease";
